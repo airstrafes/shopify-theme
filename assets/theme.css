@@ -1,0 +1,62 @@
+/* Theme CSS */
+:root {
+  --font-body-family: var(--font-body-family, sans-serif);
+  --font-heading-family: var(--font-heading-family, sans-serif);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body-family);
+  line-height: 1.6;
+}
+
+.page-width {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--color-primary, #000);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+.product-card {
+  text-align: center;
+}
+
+.product-card__image-wrapper {
+  margin-bottom: 10px;
+}
+
+.product-card__image {
+  width: 100%;
+  height: auto;
+}
+
+.product-card__title {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.product-card__price {
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}

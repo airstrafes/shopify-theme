@@ -1,0 +1,46 @@
+<header class="header">
+  <div class="header__wrapper page-width">
+    <div class="header__logo">
+      <a href="{{ routes.root_url }}">
+        {{% if section.settings.logo %}}
+          <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}">
+        {{% else %}}
+          <h1>{{ shop.name }}</h1>
+        {{% endif %}}
+      </a>
+    </div>
+    <nav class="header__nav">
+      <ul class="menu-list">
+        {{% for link in linklists[section.settings.menu].links %}}
+          <li class="menu-item">
+            <a href="{{ link.url }}" class="menu-link">{{ link.title }}</a>
+          </li>
+        {{% endfor %}}
+      </ul>
+    </nav>
+    <div class="header__icons">
+      <a href="{{ routes.cart_url }}" class="header__icon">
+        Cart ({{ cart.item_count }})
+      </a>
+    </div>
+  </div>
+</header>
+
+{{% schema %}}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{{% endschema %}}

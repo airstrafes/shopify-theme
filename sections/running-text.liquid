@@ -1,0 +1,73 @@
+<div class="running-text" style="background-color: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}">
+  <div class="running-text-container">
+    <span class="running-text-content">{{ section.settings.text }}</span>
+  </div>
+</div>
+
+<style>
+  .running-text {
+    padding: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  
+  .running-text-container {
+    animation: marquee {{ section.settings.speed }}s linear infinite;
+    display: inline-block;
+    padding-left: 100%;
+  }
+  
+  .running-text-content {
+    display: inline-block;
+    padding-right: 100%;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-family: var(--font-heading-family);
+    font-weight: bold;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+</style>
+
+{{% schema %}}
+{
+  "name": "Running Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "WELCOME TO OUR STORE"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation Speed",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 15
+    }
+  ],
+  "presets": [
+    {
+      "name": "Running Text"
+    }
+  ]
+}
+{{% endschema %}}

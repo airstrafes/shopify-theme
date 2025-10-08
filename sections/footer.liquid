@@ -1,0 +1,66 @@
+<footer class="footer">
+  <div class="footer__content page-width">
+    <div class="footer__copyright">
+      <small>© {{ "now" | date: "%Y" }}, {{ shop.name }}</small>
+      {{% if section.settings.show_payment_icons %}}
+        <div class="payment-icons">
+          {{% for type in shop.enabled_payment_types %}}
+            {{ type | payment_type_svg_tag }}
+          {{% endfor %}}
+        </div>
+      {{% endif %}}
+    </div>
+    {{% if section.settings.show_social %}}
+      <ul class="footer__list-social">
+        {{% if section.settings.instagram_url != blank %}}
+          <li><a href="{{ section.settings.instagram_url }}">Instagram</a></li>
+        {{% endif %}}
+        {{% if section.settings.youtube_url != blank %}}
+          <li><a href="{{ section.settings.youtube_url }}">YouTube</a></li>
+        {{% endif %}}
+        {{% if section.settings.tiktok_url != blank %}}
+          <li><a href="{{ section.settings.tiktok_url }}">TikTok</a></li>
+        {{% endif %}}
+      </ul>
+    {{% endif %}}
+  </div>
+</footer>
+
+{{% schema %}}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    }
+  ]
+}
+{{% endschema %}}

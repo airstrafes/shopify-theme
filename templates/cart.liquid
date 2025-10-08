@@ -1,0 +1,58 @@
+<div class="page-width" data-section-id="{{{{ section.id }}}}" data-section-type="cart-template">
+  <div {{% if cart == empty %}}class="is-empty"{{% else %}}class="cart-template"{{% endif %}}}>
+    <div class="cart-header">
+      <h1 class="cart-header__title">{{{{ 'cart.general.title' | t }}}}</h1>
+    </div>
+    
+    <form action="{{{{ routes.cart_url }}}}" method="post" novalidate class="cart">
+      {{% if cart != empty %}}
+        <table>
+          <thead class="cart-table__header">
+            <tr>
+              <th colspan="2" scope="col">{{{{ 'cart.label.product' | t }}}}</th>
+              <th scope="col">{{{{ 'cart.label.price' | t }}}}</th>
+              <th scope="col">{{{{ 'cart.label.quantity' | t }}}}</th>
+              <th scope="col">{{{{ 'cart.label.total' | t }}}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{% for item in cart.items %}}
+              <tr class="cart-item">
+                <td class="cart-item__media">
+                  {{% if item.image %}}
+                    <img class="cart-item__image" src="{{{{ item.image | image_url: width: 150 }}}}" alt="{{{{ item.title | escape }}}}">
+                  {{% endif %}}
+                </td>
+                <td class="cart-item__details">
+                  <a href="{{{{ item.url }}}}" class="cart-item__name">{{{{ item.product.title }}}}</a>
+                  {{% unless item.variant.title == 'Default Title' %}}
+                    <p class="cart-item__variant">{{{{ item.variant.title }}}}</p>
+                  {{% endunless %}}
+                </td>
+                <td class="cart-item__price">{{{{ item.price | money }}}}</td>
+                <td class="cart-item__quantity">
+                  <input type="number" name="updates[]" id="updates_{{{{ item.key }}}}" value="{{{{ item.quantity }}}}" min="0">
+                </td>
+                <td class="cart-item__total">{{{{ item.line_price | money }}}}</td>
+              </tr>
+            {{% endfor %}}
+          </tbody>
+        </table>
+        
+        <div class="cart-footer">
+          <div class="cart-subtotal">
+            <p class="cart-subtotal__title">{{{{ 'cart.general.subtotal' | t }}}}</p>
+            <p class="cart-subtotal__price">{{{{ cart.total_price | money }}}}</p>
+          </div>
+          <button type="submit" name="update" class="btn btn--secondary">{{{{ 'cart.general.update' | t }}}}</button>
+          <button type="submit" name="checkout" class="btn btn--primary">{{{{ 'cart.general.checkout' | t }}}}</button>
+        </div>
+      {{% else %}}
+        <div class="cart-empty">
+          <p>{{{{ 'cart.general.empty' | t }}}}</p>
+          <a href="{{{{ routes.all_products_collection_url }}}}" class="btn">{{{{ 'cart.general.continue_shopping' | t }}}}</a>
+        </div>
+      {{% endif %}}
+    </form>
+  </div>
+</div>
