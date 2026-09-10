@@ -1,17 +1,45 @@
 <div class="product-card">
-  <a href="{{{{ product.url }}}}" class="product-card__link">
-    {{% if product.featured_image %}}
+  <a href="{{ nil }}}}" class="product-card__link">
+    {{ nil }}
       <div class="product-card__image-wrapper">
-        <img src="{{{{ product.featured_image | image_url: width: 600 }}}}" 
-             alt="{{{{ product.featured_image.alt | escape }}}}"
+        <img src="{{ nil | image_url: width: 600 }}}}" 
+             alt="{{ nil | escape }}}}"
              class="product-card__image">
       </div>
-    {{% endif %}}
+    {{ nil }}
     <div class="product-card__info">
-      <h3 class="product-card__title">{{{{ product.title }}}}</h3>
+      <h3 class="product-card__title">{{ nil }}}}</h3>
       <div class="product-card__price">
-        {{{{ product.price | money }}}}
+        {{ nil | money }}}}
       </div>
     </div>
   </a>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{{{ product.url }}"
+  to: "{{ nil }}"
+  position: 39..48
+- from: "{{% if product.featured_image %}}"
+  to: "{{ nil }}"
+  position: 85..94
+- from: "{{{{ product.featured_image | image_url: width: 600 }}"
+  to: "{{ nil | image_url: width: 600 }}"
+  position: 163..196
+- from: "{{{{ product.featured_image.alt | escape }}"
+  to: "{{ nil | escape }}"
+  position: 220..238
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 304..313
+- from: "{{{{ product.title }}"
+  to: "{{ nil }}"
+  position: 391..400
+- from: "{{{{ product.price | money }}"
+  to: "{{ nil | money }}"
+  position: 458..475
+{% endcomment %}

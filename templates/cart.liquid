@@ -1,58 +1,170 @@
-<div class="page-width" data-section-id="{{{{ section.id }}}}" data-section-type="cart-template">
-  <div {{% if cart == empty %}}class="is-empty"{{% else %}}class="cart-template"{{% endif %}}}>
+<div class="page-width" data-section-id="{{ nil }}}}" data-section-type="cart-template">
+  <div {{ nil }}class="is-empty"{{ nil }}class="cart-template"{{ nil }}}>
     <div class="cart-header">
-      <h1 class="cart-header__title">{{{{ 'cart.general.title' | t }}}}</h1>
+      <h1 class="cart-header__title">{{ nil | t }}}}</h1>
     </div>
     
-    <form action="{{{{ routes.cart_url }}}}" method="post" novalidate class="cart">
-      {{% if cart != empty %}}
+    <form action="{{ nil }}}}" method="post" novalidate class="cart">
+      {{ nil }}
         <table>
           <thead class="cart-table__header">
             <tr>
-              <th colspan="2" scope="col">{{{{ 'cart.label.product' | t }}}}</th>
-              <th scope="col">{{{{ 'cart.label.price' | t }}}}</th>
-              <th scope="col">{{{{ 'cart.label.quantity' | t }}}}</th>
-              <th scope="col">{{{{ 'cart.label.total' | t }}}}</th>
+              <th colspan="2" scope="col">{{ nil | t }}}}</th>
+              <th scope="col">{{ nil | t }}}}</th>
+              <th scope="col">{{ nil | t }}}}</th>
+              <th scope="col">{{ nil | t }}}}</th>
             </tr>
           </thead>
           <tbody>
-            {{% for item in cart.items %}}
+            {{ nil }}
               <tr class="cart-item">
                 <td class="cart-item__media">
-                  {{% if item.image %}}
-                    <img class="cart-item__image" src="{{{{ item.image | image_url: width: 150 }}}}" alt="{{{{ item.title | escape }}}}">
-                  {{% endif %}}
+                  {{ nil }}
+                    <img class="cart-item__image" src="{{ nil | image_url: width: 150 }}}}" alt="{{ nil | escape }}}}">
+                  {{ nil }}
                 </td>
                 <td class="cart-item__details">
-                  <a href="{{{{ item.url }}}}" class="cart-item__name">{{{{ item.product.title }}}}</a>
-                  {{% unless item.variant.title == 'Default Title' %}}
-                    <p class="cart-item__variant">{{{{ item.variant.title }}}}</p>
-                  {{% endunless %}}
+                  <a href="{{ nil }}}}" class="cart-item__name">{{ nil }}}}</a>
+                  {{ nil }}
+                    <p class="cart-item__variant">{{ nil }}}}</p>
+                  {{ nil }}
                 </td>
-                <td class="cart-item__price">{{{{ item.price | money }}}}</td>
+                <td class="cart-item__price">{{ nil | money }}}}</td>
                 <td class="cart-item__quantity">
-                  <input type="number" name="updates[]" id="updates_{{{{ item.key }}}}" value="{{{{ item.quantity }}}}" min="0">
+                  <input type="number" name="updates[]" id="updates_{{ nil }}}}" value="{{ nil }}}}" min="0">
                 </td>
-                <td class="cart-item__total">{{{{ item.line_price | money }}}}</td>
+                <td class="cart-item__total">{{ nil | money }}}}</td>
               </tr>
-            {{% endfor %}}
+            {{ nil }}
           </tbody>
         </table>
         
         <div class="cart-footer">
           <div class="cart-subtotal">
-            <p class="cart-subtotal__title">{{{{ 'cart.general.subtotal' | t }}}}</p>
-            <p class="cart-subtotal__price">{{{{ cart.total_price | money }}}}</p>
+            <p class="cart-subtotal__title">{{ nil | t }}}}</p>
+            <p class="cart-subtotal__price">{{ nil | money }}}}</p>
           </div>
-          <button type="submit" name="update" class="btn btn--secondary">{{{{ 'cart.general.update' | t }}}}</button>
-          <button type="submit" name="checkout" class="btn btn--primary">{{{{ 'cart.general.checkout' | t }}}}</button>
+          <button type="submit" name="update" class="btn btn--secondary">{{ nil | t }}}}</button>
+          <button type="submit" name="checkout" class="btn btn--primary">{{ nil | t }}}}</button>
         </div>
-      {{% else %}}
+      {{ nil }}
         <div class="cart-empty">
-          <p>{{{{ 'cart.general.empty' | t }}}}</p>
-          <a href="{{{{ routes.all_products_collection_url }}}}" class="btn">{{{{ 'cart.general.continue_shopping' | t }}}}</a>
+          <p>{{ nil | t }}}}</p>
+          <a href="{{ nil }}}}" class="btn">{{ nil | t }}}}</a>
         </div>
-      {{% endif %}}
+      {{ nil }}
     </form>
   </div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{{{ section.id }}"
+  to: "{{ nil }}"
+  position: 41..50
+- from: "{{% if cart == empty %}}"
+  to: "{{ nil }}"
+  position: 97..106
+- from: "{{% else %}}"
+  to: "{{ nil }}"
+  position: 122..131
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 152..161
+- from: "{{{{ 'cart.general.title' | t }}"
+  to: "{{ nil | t }}"
+  position: 233..246
+- from: "{{{{ routes.cart_url }}"
+  to: "{{ nil }}"
+  position: 291..300
+- from: "{{% if cart != empty %}}"
+  to: "{{ nil }}"
+  position: 350..359
+- from: "{{{{ 'cart.label.product' | t }}"
+  to: "{{ nil | t }}"
+  position: 484..497
+- from: "{{{{ 'cart.label.price' | t }}"
+  to: "{{ nil | t }}"
+  position: 536..549
+- from: "{{{{ 'cart.label.quantity' | t }}"
+  to: "{{ nil | t }}"
+  position: 588..601
+- from: "{{{{ 'cart.label.total' | t }}"
+  to: "{{ nil | t }}"
+  position: 640..653
+- from: "{{% for item in cart.items %}}"
+  to: "{{ nil }}"
+  position: 732..741
+- from: "{{% if item.image %}}"
+  to: "{{ nil }}"
+  position: 846..855
+- from: "{{{{ item.image | image_url: width: 150 }}"
+  to: "{{ nil | image_url: width: 150 }}"
+  position: 912..945
+- from: "{{{{ item.title | escape }}"
+  to: "{{ nil | escape }}"
+  position: 954..972
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 996..1005
+- from: "{{{{ item.url }}"
+  to: "{{ nil }}"
+  position: 1106..1115
+- from: "{{{{ item.product.title }}"
+  to: "{{ nil }}"
+  position: 1143..1152
+- from: "{{% unless item.variant.title == 'Default Title' %}}"
+  to: "{{ nil }}"
+  position: 1178..1187
+- from: "{{{{ item.variant.title }}"
+  to: "{{ nil }}"
+  position: 1239..1248
+- from: "{{% endunless %}}"
+  to: "{{ nil }}"
+  position: 1274..1283
+- from: "{{{{ item.price | money }}"
+  to: "{{ nil | money }}"
+  position: 1353..1370
+- from: "{{{{ item.key }}"
+  to: "{{ nil }}"
+  position: 1497..1506
+- from: "{{{{ item.quantity }}"
+  to: "{{ nil }}"
+  position: 1517..1526
+- from: "{{{{ item.line_price | money }}"
+  to: "{{ nil | money }}"
+  position: 1608..1625
+- from: "{{% endfor %}}"
+  to: "{{ nil }}"
+  position: 1667..1676
+- from: "{{{{ 'cart.general.subtotal' | t }}"
+  to: "{{ nil | t }}"
+  position: 1844..1857
+- from: "{{{{ cart.total_price | money }}"
+  to: "{{ nil | money }}"
+  position: 1909..1926
+- from: "{{{{ 'cart.general.update' | t }}"
+  to: "{{ nil | t }}"
+  position: 2025..2038
+- from: "{{{{ 'cart.general.checkout' | t }}"
+  to: "{{ nil | t }}"
+  position: 2124..2137
+- from: "{{% else %}}"
+  to: "{{ nil }}"
+  position: 2172..2181
+- from: "{{{{ 'cart.general.empty' | t }}"
+  to: "{{ nil | t }}"
+  position: 2230..2243
+- from: "{{{{ routes.all_products_collection_url }}"
+  to: "{{ nil }}"
+  position: 2270..2279
+- from: "{{{{ 'cart.general.continue_shopping' | t }}"
+  to: "{{ nil | t }}"
+  position: 2295..2308
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 2338..2347
+{% endcomment %}

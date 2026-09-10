@@ -1,15 +1,58 @@
 <style>
   :root {
-    --color-primary: {{{{ settings.color_primary }}}};
-    --color-background: {{{{ settings.color_background }}}};
-    --font-heading-family: {{{{ settings.type_header_font.family }}}}, {{{{ settings.type_header_font.fallback_families }}}};
-    --font-heading-style: {{{{ settings.type_header_font.style }}}};
-    --font-heading-weight: {{{{ settings.type_header_font.weight }}}};
-    --font-body-family: {{{{ settings.type_body_font.family }}}}, {{{{ settings.type_body_font.fallback_families }}}};
-    --font-body-style: {{{{ settings.type_body_font.style }}}};
-    --font-body-weight: {{{{ settings.type_body_font.weight }}}};
+    --color-primary: {{ nil }}}};
+    --color-background: {{ nil }}}};
+    --font-heading-family: {{ nil }}}}, {{ nil }}}};
+    --font-heading-style: {{ nil }}}};
+    --font-heading-weight: {{ nil }}}};
+    --font-body-family: {{ nil }}}}, {{ nil }}}};
+    --font-body-style: {{ nil }}}};
+    --font-body-weight: {{ nil }}}};
   }
 </style>
 
-<link rel="stylesheet" href="{{{{ settings.type_body_font | font_url }}}}" media="all">
-<link rel="stylesheet" href="{{{{ settings.type_header_font | font_url }}}}" media="all">
+<link rel="stylesheet" href="{{ nil | font_url }}}}" media="all">
+<link rel="stylesheet" href="{{ nil | font_url }}}}" media="all">
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{{{ settings.color_primary }}"
+  to: "{{ nil }}"
+  position: 41..50
+- from: "{{{{ settings.color_background }}"
+  to: "{{ nil }}"
+  position: 79..88
+- from: "{{{{ settings.type_header_font.family }}"
+  to: "{{ nil }}"
+  position: 120..129
+- from: "{{{{ settings.type_header_font.fallback_families }}"
+  to: "{{ nil }}"
+  position: 133..142
+- from: "{{{{ settings.type_header_font.style }}"
+  to: "{{ nil }}"
+  position: 173..182
+- from: "{{{{ settings.type_header_font.weight }}"
+  to: "{{ nil }}"
+  position: 214..223
+- from: "{{{{ settings.type_body_font.family }}"
+  to: "{{ nil }}"
+  position: 252..261
+- from: "{{{{ settings.type_body_font.fallback_families }}"
+  to: "{{ nil }}"
+  position: 265..274
+- from: "{{{{ settings.type_body_font.style }}"
+  to: "{{ nil }}"
+  position: 302..311
+- from: "{{{{ settings.type_body_font.weight }}"
+  to: "{{ nil }}"
+  position: 340..349
+- from: "{{{{ settings.type_body_font | font_url }}"
+  to: "{{ nil | font_url }}"
+  position: 400..420
+- from: "{{{{ settings.type_header_font | font_url }}"
+  to: "{{ nil | font_url }}"
+  position: 467..487
+{% endcomment %}

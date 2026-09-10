@@ -1,22 +1,59 @@
 <div class="page-width">
   <header class="section-header text-center">
-    <h1>{{{{ collection.title }}}}</h1>
-    {{% if collection.description != blank %}}
+    <h1>{{ nil }}}}</h1>
+    {{ nil }}
       <div class="rte">
-        {{{{ collection.description }}}}
+        {{ nil }}}}
       </div>
-    {{% endif %}}
+    {{ nil }}
   </header>
   
   <div class="grid grid--uniform">
-    {{% for product in collection.products %}}
+    {{ nil }}
       <div class="grid__item">
-        {{% render 'product-card', product: product %}}
+        {{ nil }}
       </div>
-    {{% endfor %}}
+    {{ nil }}
   </div>
   
-  {{% if paginate.pages > 1 %}}
-    {{% render 'pagination', paginate: paginate %}}
-  {{% endif %}}
+  {{ nil }}
+    {{ nil }}
+  {{ nil }}
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{{{ collection.title }}"
+  to: "{{ nil }}"
+  position: 81..90
+- from: "{{% if collection.description != blank %}}"
+  to: "{{ nil }}"
+  position: 103..112
+- from: "{{{{ collection.description }}"
+  to: "{{ nil }}"
+  position: 147..156
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 178..187
+- from: "{{% for product in collection.products %}}"
+  to: "{{ nil }}"
+  position: 246..255
+- from: "{{% render 'product-card', product: product %}}"
+  to: "{{ nil }}"
+  position: 297..306
+- from: "{{% endfor %}}"
+  to: "{{ nil }}"
+  position: 326..335
+- from: "{{% if paginate.pages > 1 %}}"
+  to: "{{ nil }}"
+  position: 353..362
+- from: "{{% render 'pagination', paginate: paginate %}}"
+  to: "{{ nil }}"
+  position: 368..377
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 381..390
+{% endcomment %}

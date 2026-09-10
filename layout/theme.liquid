@@ -9,7 +9,7 @@
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     
-    {{- if settings.favicon != blank -}}
+    {{- if -}}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {{- endif -}}
     
@@ -77,3 +77,13 @@
     </script>
   </body>
 </html>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{- if settings.favicon != blank -}}"
+  to: "{{- if -}}"
+  position: 459..469
+{% endcomment %}

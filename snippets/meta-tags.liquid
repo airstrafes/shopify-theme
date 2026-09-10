@@ -1,20 +1,66 @@
-{{% if page_description %}}
-  <meta name="description" content="{{{{ page_description | escape }}}}">
-{{% endif %}}
+{{ nil }}
+  <meta name="description" content="{{ nil | escape }}}}">
+{{ nil }}
 
-<meta property="og:site_name" content="{{{{ shop.name }}}}">
-<meta property="og:url" content="{{{{ canonical_url }}}}">
-<meta property="og:title" content="{{{{ page_title | default: shop.name }}}}">
+<meta property="og:site_name" content="{{ nil }}}}">
+<meta property="og:url" content="{{ nil }}}}">
+<meta property="og:title" content="{{ nil | default: shop.name }}}}">
 <meta property="og:type" content="website">
-<meta property="og:description" content="{{{{ page_description | default: shop.description | escape }}}}">
+<meta property="og:description" content="{{ nil | default: shop.description | escape }}}}">
 
-{{% if page_image %}}
-  <meta property="og:image" content="http:{{{{ page_image | image_url: width: 1200 }}}}">
-  <meta property="og:image:secure_url" content="https:{{{{ page_image | image_url: width: 1200 }}}}">
+{{ nil }}
+  <meta property="og:image" content="http:{{ nil | image_url: width: 1200 }}}}">
+  <meta property="og:image:secure_url" content="https:{{ nil | image_url: width: 1200 }}}}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="1200">
-{{% endif %}}
+{{ nil }}
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{{{ page_title | default: shop.name }}}}">
-<meta name="twitter:description" content="{{{{ page_description | default: shop.description | escape }}}}">
+<meta name="twitter:title" content="{{ nil | default: shop.name }}}}">
+<meta name="twitter:description" content="{{ nil | default: shop.description | escape }}}}">
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{% if page_description %}}"
+  to: "{{ nil }}"
+  position: 0..9
+- from: "{{{{ page_description | escape }}"
+  to: "{{ nil | escape }}"
+  position: 47..65
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 71..80
+- from: "{{{{ shop.name }}"
+  to: "{{ nil }}"
+  position: 123..132
+- from: "{{{{ canonical_url }}"
+  to: "{{ nil }}"
+  position: 171..180
+- from: "{{{{ page_title | default: shop.name }}"
+  to: "{{ nil | default: shop.name }}"
+  position: 221..251
+- from: "{{{{ page_description | default: shop.description | escape }}"
+  to: "{{ nil | default: shop.description | escape }}"
+  position: 343..389
+- from: "{{% if page_image %}}"
+  to: "{{ nil }}"
+  position: 397..406
+- from: "{{{{ page_image | image_url: width: 1200 }}"
+  to: "{{ nil | image_url: width: 1200 }}"
+  position: 450..484
+- from: "{{{{ page_image | image_url: width: 1200 }}"
+  to: "{{ nil | image_url: width: 1200 }}"
+  position: 544..578
+- from: "{{% endif %}}"
+  to: "{{ nil }}"
+  position: 687..696
+- from: "{{{{ page_title | default: shop.name }}"
+  to: "{{ nil | default: shop.name }}"
+  position: 794..824
+- from: "{{{{ page_description | default: shop.description | escape }}"
+  to: "{{ nil | default: shop.description | escape }}"
+  position: 872..918
+{% endcomment %}

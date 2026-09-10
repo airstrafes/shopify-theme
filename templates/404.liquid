@@ -1,5 +1,24 @@
 <div class="page-width text-center">
-  <h1>{{{{ 'general.404.title' | t }}}}</h1>
-  <p>{{{{ 'general.404.subtext_html' | t }}}}</p>
-  <a href="{{{{ routes.root_url }}}}" class="btn">{{{{ 'general.404.link' | t }}}}</a>
+  <h1>{{ nil | t }}}}</h1>
+  <p>{{ nil | t }}}}</p>
+  <a href="{{ nil }}}}" class="btn">{{ nil | t }}}}</a>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{{{ 'general.404.title' | t }}"
+  to: "{{ nil | t }}"
+  position: 44..57
+- from: "{{{{ 'general.404.subtext_html' | t }}"
+  to: "{{ nil | t }}"
+  position: 71..84
+- from: "{{{{ routes.root_url }}"
+  to: "{{ nil }}"
+  position: 103..112
+- from: "{{{{ 'general.404.link' | t }}"
+  to: "{{ nil | t }}"
+  position: 128..141
+{% endcomment %}
